@@ -1,0 +1,353 @@
+{
+  "registryName": "Spoticore Topluluk Merkezi",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-31",
+  "items": [
+    {
+      "id": "comm-tokyo-night-glass",
+      "type": "theme",
+      "name": "Tokyo Night Glass",
+      "author": "@kuro_dev",
+      "avatar": "🌃",
+      "description": "Gece kodlama seansları için derin indigo cam efekti, neon lavanta ve buz mavisi vurgular.",
+      "tags": ["glass", "kodlama", "karanlık", "neon"],
+      "stars": 418,
+      "downloads": 2340,
+      "createdAt": "2026-12-28",
+      "swatches": ["#0f1224", "#181d38", "#7aa2f7", "#bb9af7"],
+      "payload": {
+        "theme": {
+          "active": true,
+          "preset": "comm-tokyo-night-glass",
+          "colors": {
+            "bgMain": "#0f1224",
+            "bgSidebar": "#0a0d1a",
+            "bgCard": "#181d38",
+            "bgElevated": "#22294d",
+            "bgPlayer": "#0b0e1d",
+            "accent": "#7aa2f7",
+            "accent2": "#bb9af7",
+            "textMain": "#e2e8ff",
+            "textMuted": "#8b95c4",
+            "border": "#2d3766"
+          },
+          "wallpaperType": "gradient",
+          "wallpaperGradient": "radial-gradient(circle at 18% 18%, rgba(122,162,247,0.22), transparent 46%), radial-gradient(circle at 82% 80%, rgba(187,154,247,0.20), transparent 50%)",
+          "glassAlpha": 0.76,
+          "panelBlur": 22,
+          "radius": 14,
+          "cardRadius": 16
+        }
+      }
+    },
+    {
+      "id": "comm-sakura-lofi",
+      "type": "theme",
+      "name": "Sakura Lo-Fi",
+      "author": "@ayse_design",
+      "avatar": "🌸",
+      "description": "Yumuşak akşam pembesi, sıcak krem metinler ve yuvarlak kartlarla sakin lo-fi atmosferi.",
+      "tags": ["lofi", "pastel", "yumuşak", "estetik"],
+      "stars": 365,
+      "downloads": 1920,
+      "createdAt": "2026-12-26",
+      "swatches": ["#181018", "#271a28", "#f9a8d4", "#fde68a"],
+      "payload": {
+        "theme": {
+          "active": true,
+          "preset": "comm-sakura-lofi",
+          "colors": {
+            "bgMain": "#181018",
+            "bgSidebar": "#120c12",
+            "bgCard": "#271a28",
+            "bgElevated": "#352336",
+            "bgPlayer": "#140d15",
+            "accent": "#f9a8d4",
+            "accent2": "#fde68a",
+            "textMain": "#fdf4ff",
+            "textMuted": "#cfaec9",
+            "border": "#4a2f4d"
+          },
+          "wallpaperType": "gradient",
+          "wallpaperGradient": "radial-gradient(circle at 22% 20%, rgba(249,168,212,0.18), transparent 48%), radial-gradient(circle at 80% 82%, rgba(253,230,138,0.12), transparent 50%)",
+          "glassAlpha": 0.80,
+          "panelBlur": 20,
+          "radius": 18,
+          "cardRadius": 20
+        }
+      }
+    },
+    {
+      "id": "comm-catppuccin-mocha",
+      "type": "theme",
+      "name": "Catppuccin Mocha",
+      "author": "@pastel_craft",
+      "avatar": "☕",
+      "description": "Geliştiricilerin favorisi Catppuccin Mocha paletinin Spotify'a özel sıcak uyarlaması.",
+      "tags": ["catppuccin", "mocha", "pastel", "geliştirici"],
+      "stars": 512,
+      "downloads": 3110,
+      "createdAt": "2026-12-24",
+      "swatches": ["#1e1e2e", "#313244", "#cba6f7", "#a6e3a1"],
+      "payload": {
+        "theme": {
+          "active": true,
+          "preset": "comm-catppuccin-mocha",
+          "colors": {
+            "bgMain": "#1e1e2e",
+            "bgSidebar": "#181825",
+            "bgCard": "#292a3d",
+            "bgElevated": "#313244",
+            "bgPlayer": "#11111b",
+            "accent": "#cba6f7",
+            "accent2": "#a6e3a1",
+            "textMain": "#cdd6f4",
+            "textMuted": "#a6adc8",
+            "border": "#45475a"
+          },
+          "wallpaperType": "gradient",
+          "wallpaperGradient": "radial-gradient(circle at 15% 15%, rgba(203,166,247,0.14), transparent 45%), radial-gradient(circle at 85% 85%, rgba(166,227,161,0.12), transparent 50%)",
+          "glassAlpha": 0.86,
+          "panelBlur": 16,
+          "radius": 14,
+          "cardRadius": 16
+        }
+      }
+    },
+    {
+      "id": "comm-matrix-oled",
+      "type": "theme",
+      "name": "Cyber Matrix OLED",
+      "author": "@mrt_code",
+      "avatar": "🟩",
+      "description": "Tam siyah AMOLED ekranlar için fosfor yeşili, keskin köşeli ve monospace terminal havası.",
+      "tags": ["oled", "terminal", "minimal", "yeşil"],
+      "stars": 289,
+      "downloads": 1460,
+      "createdAt": "2026-12-22",
+      "swatches": ["#000000", "#08120c", "#00ff6a", "#00d9ff"],
+      "payload": {
+        "theme": {
+          "active": true,
+          "preset": "comm-matrix-oled",
+          "colors": {
+            "bgMain": "#000000",
+            "bgSidebar": "#020604",
+            "bgCard": "#08120c",
+            "bgElevated": "#0e1f15",
+            "bgPlayer": "#000000",
+            "accent": "#00ff6a",
+            "accent2": "#00d9ff",
+            "textMain": "#e6fff0",
+            "textMuted": "#6fa887",
+            "border": "#123b24"
+          },
+          "wallpaperType": "gradient",
+          "wallpaperGradient": "radial-gradient(circle at 50% 0%, rgba(0,255,106,0.12), transparent 55%)",
+          "glassAlpha": 0.94,
+          "fontFamily": "'JetBrains Mono', Consolas, monospace",
+          "radius": 4,
+          "cardRadius": 6
+        }
+      }
+    },
+    {
+      "id": "comm-retro-synth84",
+      "type": "theme",
+      "name": "Retro Synth '84",
+      "author": "@neon_driver",
+      "avatar": "🕶️",
+      "description": "80'ler outrun gün batımı: derin mor gökyüzü, sıcak turuncu ve elektrik pembe ışıltı.",
+      "tags": ["synthwave", "retro", "mor", "parlak"],
+      "stars": 334,
+      "downloads": 1750,
+      "createdAt": "2026-12-20",
+      "swatches": ["#120721", "#200d38", "#ff2e97", "#ffb84d"],
+      "payload": {
+        "theme": {
+          "active": true,
+          "preset": "comm-retro-synth84",
+          "colors": {
+            "bgMain": "#120721",
+            "bgSidebar": "#0b0416",
+            "bgCard": "#200d38",
+            "bgElevated": "#2c144d",
+            "bgPlayer": "#0f061c",
+            "accent": "#ff2e97",
+            "accent2": "#ffb84d",
+            "textMain": "#fdf2ff",
+            "textMuted": "#c49ad6",
+            "border": "#4a1f7a"
+          },
+          "wallpaperType": "gradient",
+          "wallpaperGradient": "radial-gradient(circle at 20% 80%, rgba(255,46,151,0.22), transparent 48%), radial-gradient(circle at 80% 15%, rgba(255,184,77,0.16), transparent 46%)",
+          "glassAlpha": 0.76,
+          "panelBlur": 22,
+          "radius": 12,
+          "cardRadius": 14
+        }
+      }
+    },
+    {
+      "id": "comm-plugin-breathing-glow",
+      "type": "plugin",
+      "name": "Nefes Alan Kapak Parlaması",
+      "author": "@emre_fx",
+      "avatar": "✨",
+      "description": "Şarkı çalarken albüm kapağı ve oynatma çubuğunun etrafında ritmik, yumuşak nefes alan ışık halesi oluşturur.",
+      "tags": ["efekt", "parlama", "animasyon", "css"],
+      "stars": 298,
+      "downloads": 1680,
+      "createdAt": "2026-12-29",
+      "swatches": ["#22c55e", "#38bdf8"],
+      "payload": {
+        "css": "@keyframes commBreathe { 0%,100% { box-shadow: 0 0 12px var(--sc-glow), 0 0 2px var(--sc-accent); } 50% { box-shadow: 0 0 32px var(--sc-glow), 0 0 16px var(--sc-accent); } }\nhtml[data-sc-playing=\"1\"] [data-testid=\"now-playing-widget\"] [data-testid=\"cover-art-image\"] { animation-name: sc-spin, commBreathe; animation-duration: var(--sc-vinyl-speed, 14s), 2.8s; animation-iteration-count: infinite, infinite; animation-timing-function: linear, ease-in-out; }\nhtml[data-sc-playing=\"1\"][data-sc-vinyl=\"0\"] [data-testid=\"now-playing-widget\"] [data-testid=\"cover-art-image\"] { animation: commBreathe 2.8s ease-in-out infinite !important; }",
+        "js": ""
+      }
+    },
+    {
+      "id": "comm-plugin-laser-progress",
+      "type": "plugin",
+      "name": "Lazer Işıltılı İlerleme Çubuğu",
+      "author": "@zeynep_ui",
+      "avatar": "⚡",
+      "description": "Şarkı ilerleme çubuğunu neon parlayan akışkan gradyan lazer çizgisine dönüştürür.",
+      "tags": ["oynatıcı", "neon", "ui", "bar"],
+      "stars": 241,
+      "downloads": 1310,
+      "createdAt": "2026-12-27",
+      "swatches": ["#ec4899", "#38bdf8"],
+      "payload": {
+        "css": "@keyframes commLaser { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }\n[data-testid=\"playback-progressbar\"] [data-testid=\"progress-bar-background\"] > div > div, .sc-sim-progress-fill { background: linear-gradient(90deg, var(--sc-accent), var(--sc-accent-2), var(--sc-accent)) !important; background-size: 200% 100% !important; animation: commLaser 3.5s linear infinite !important; box-shadow: 0 0 14px var(--sc-accent), 0 0 24px var(--sc-glow) !important; }",
+        "js": ""
+      }
+    },
+    {
+      "id": "comm-plugin-session-counter",
+      "type": "plugin",
+      "name": "Oturum Şarkı Sayacı",
+      "author": "@berk_js",
+      "avatar": "📊",
+      "description": "Bu oturumda kaç farklı şarkı dinlediğini sayar ve üst çubukta şık bir rozet olarak gösterir.",
+      "tags": ["istatistik", "sayaç", "js", "üst-çubuk"],
+      "stars": 274,
+      "downloads": 1520,
+      "createdAt": "2026-12-25",
+      "swatches": ["#10b981", "#f59e0b"],
+      "payload": {
+        "css": "",
+        "js": "var seen = {};\nvar count = 0;\nfunction updateBtn() {\n  Spoticore.addTopbarButton({\n    id: 'comm-session-counter',\n    icon: '🎧',\n    label: count + ' parça',\n    title: 'Bu oturumda dinlenen parça sayısı (tıkla: özet)',\n    onClick: function(api) {\n      api.toast('📊 Bu oturumda ' + count + ' şarkı dinledin!');\n    }\n  });\n}\nvar cur = Spoticore.getTrack();\nif (cur && cur.title) { seen[cur.title] = true; count = 1; }\nupdateBtn();\nvar unsub = Spoticore.on('trackChange', function(t) {\n  if (t && t.title && !seen[t.title]) {\n    seen[t.title] = true;\n    count++;\n    updateBtn();\n  }\n});\nreturn function() {\n  unsub();\n  Spoticore.removeTopbarButton('comm-session-counter');\n};"
+      }
+    },
+    {
+      "id": "comm-plugin-night-warmth",
+      "type": "plugin",
+      "name": "Gece Göz Koruma Isı Filtresi",
+      "author": "@selin_zen",
+      "avatar": "🕯️",
+      "description": "Gece geç saatlerde göz yormayan çok hafif sıcak kehribar ışık filtresi uygular.",
+      "tags": ["gece", "göz-koruma", "sıcak", "odak"],
+      "stars": 195,
+      "downloads": 980,
+      "createdAt": "2026-12-21",
+      "swatches": ["#fbbf24", "#78350f"],
+      "payload": {
+        "css": "body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 99980; background: rgba(255, 166, 77, 0.06); mix-blend-mode: screen; }",
+        "js": ""
+      }
+    },
+    {
+      "id": "comm-plugin-showcase-cards",
+      "type": "plugin",
+      "name": "Vitrin Albüm Kartları",
+      "author": "@can_studio",
+      "avatar": "🖼️",
+      "description": "Albüm kartlarına cam yansıması, derin gölge ve üst kenar ışık çizgisi ekler.",
+      "tags": ["kartlar", "glass", "vitrin", "css"],
+      "stars": 223,
+      "downloads": 1140,
+      "createdAt": "2026-12-19",
+      "swatches": ["#6366f1", "#38bdf8"],
+      "payload": {
+        "css": "[data-testid=\"card\"], .sc-sim-card { position: relative; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 10px 26px rgba(0,0,0,0.35) !important; }\n[data-testid=\"card\"]:hover img, .sc-sim-card:hover img { transform: scale(1.03); transition: transform 0.25s ease; }",
+        "js": ""
+      }
+    },
+    {
+      "id": "comm-layout-floating-zen",
+      "type": "layout",
+      "name": "Yüzen Minimal Odak Düzeni",
+      "author": "@minimal_tr",
+      "avatar": "🧘",
+      "description": "Sağ paneli ve gereksiz üst butonları temizler, oynatma çubuğunu ortada şık Cam Kapsül'e çevirir.",
+      "tags": ["minimal", "odak", "kapsül", "temiz"],
+      "stars": 310,
+      "downloads": 1620,
+      "createdAt": "2026-12-23",
+      "swatches": ["#38bdf8", "#0f172a"],
+      "payload": {
+        "layout": {
+          "playerStyle": "pill",
+          "density": "spacious",
+          "scrollbar": "hidden",
+          "hideBell": true,
+          "hideInstall": true,
+          "hideRight": true,
+          "hideFriends": true
+        }
+      }
+    },
+    {
+      "id": "comm-bundle-aurora-studio",
+      "type": "bundle",
+      "name": "Aurora Tam Paket (Tema + Düzen + Efekt)",
+      "author": "@nord_vibes",
+      "avatar": "🌌",
+      "description": "Kuzey ışıkları teması, yüzen ada oynatıcı, dönen plak, ekolayzer ve dinamik kapak rengi tek tıkla!",
+      "tags": ["tam-paket", "aurora", "cam", "popüler"],
+      "stars": 476,
+      "downloads": 2890,
+      "createdAt": "2026-12-30",
+      "swatches": ["#08111f", "#13233b", "#2dd4bf", "#a78bfa"],
+      "payload": {
+        "theme": {
+          "active": true,
+          "preset": "comm-bundle-aurora-studio",
+          "colors": {
+            "bgMain": "#08111f",
+            "bgSidebar": "#050b14",
+            "bgCard": "#111f36",
+            "bgElevated": "#182c4d",
+            "bgPlayer": "#070f1c",
+            "accent": "#2dd4bf",
+            "accent2": "#a78bfa",
+            "textMain": "#ecfeff",
+            "textMuted": "#8fb3cc",
+            "border": "#1f3a5f"
+          },
+          "wallpaperType": "gradient",
+          "wallpaperGradient": "radial-gradient(circle at 18% 12%, rgba(45,212,191,0.20), transparent 46%), radial-gradient(circle at 82% 84%, rgba(167,139,250,0.22), transparent 50%)",
+          "glassAlpha": 0.75,
+          "panelBlur": 22,
+          "radius": 16,
+          "cardRadius": 18
+        },
+        "layout": {
+          "playerStyle": "floating",
+          "density": "normal",
+          "scrollbar": "accent",
+          "hideBell": false,
+          "hideInstall": true,
+          "hideRight": false,
+          "hideFriends": false
+        },
+        "plugins": {
+          "chameleon": { "enabled": true, "mode": "glow", "opacity": 0.30 },
+          "vinyl": { "enabled": true, "speed": 12, "centerHole": true },
+          "equalizer": { "enabled": true, "bars": 8 },
+          "smoothMotion": { "enabled": true }
+        }
+      }
+    }
+  ]
+}

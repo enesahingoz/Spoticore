@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="tr" class="encore-dark-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spoticore — Spotify İçi Canlı Önizleme</title>
+  <style>
+    /* Realistic Spotify Desktop DOM Shell Simulation (exact Spotify class & data-testid conventions) */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: #000000;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .encore-dark-theme {
+      --background-base: #121212;
+      --background-highlight: #1a1a1a;
+      --background-elevated-base: #242424;
+      --text-base: #ffffff;
+      --text-subdued: #b3b3b3;
+      --essential-bright-accent: #1ed760;
+    }
+    .Root__top-container {
+      display: grid;
+      height: 100vh;
+      width: 100vw;
+      padding: 8px;
+      gap: 8px;
+      grid-template-columns: 270px 1fr 270px;
+      grid-template-rows: 54px 1fr 82px;
+      grid-template-areas:
+        "global-nav global-nav global-nav"
+        "left-sidebar main-view right-sidebar"
+        "now-playing-bar now-playing-bar now-playing-bar";
+      background: #000000;
+    }
+    .Root__globalNav {
+      grid-area: global-nav;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: #0a0a0a;
+      gap: 12px;
+    }
+    .sim-nav-left, .sim-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sim-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+    .sim-logo-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--essential-bright-accent, #1ed760);
+      color: #000;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 14px;
+    }
+    .sim-home-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      background: var(--background-elevated-base, #1f1f1f);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sim-home-btn:hover { background: #2a2a2a; transform: scale(1.04); }
+    .sim-search {
+      width: 310px;
+      max-width: 32vw;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.07);
+      color: var(--text-base);
+      padding: 0 14px;
+      font-size: 13px;
+      outline: none;
+    }
+    .sim-pill-btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255,255,255,0.08);
+      color: var(--text-base);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .Root__nav-bar {
+      grid-area: left-sidebar;
+      background: var(--background-base);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+    .sim-side-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-subdued);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .sim-pl-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .sim-pl-item:hover { background: rgba(255,255,255,0.07); }
+    .sim-pl-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .sim-pl-name { font-size: 13.5px; font-weight: 600; color: var(--text-base); }
+    .sim-pl-sub { font-size: 11.5px; color: var(--text-subdued); margin-top: 2px; }
+
+    .Root__main-view {
+      grid-area: main-view;
+      background: var(--background-base);
+      border-radius: 10px;
+      padding: 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .sim-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 22px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(30,215,96,0.18), rgba(56,189,248,0.10));
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .sim-hero h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .sim-hero p { font-size: 13px; color: var(--text-subdued); margin-top: 5px; }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 14px;
+    }
+    .sc-sim-card {
+      background: var(--background-highlight);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+    }
+    .sc-sim-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .sc-sim-card-title { font-size: 14px; font-weight: 700; color: var(--text-base); }
+    .sc-sim-card-sub { font-size: 12px; color: var(--text-subdued); margin-top: 4px; }
+
+    .sim-tracklist { display: flex; flex-direction: column; gap: 4px; }
+    [data-testid="tracklist-row"] {
+      display: grid;
+      grid-template-columns: 32px 42px 1fr 140px 56px;
+      align-items: center;
+      gap: 12px;
+      height: 54px;
+      padding: 0 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    [data-testid="tracklist-row"].active {
+      background: rgba(255,255,255,0.09);
+    }
+    [data-testid="tracklist-row"] img {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+    .sim-tr-title { font-size: 13.5px; font-weight: 600; color: var(--text-base); }
+    .sim-tr-artist { font-size: 12px; color: var(--text-subdued); }
+
+    .Root__right-sidebar {
+      grid-area: right-sidebar;
+      background: var(--background-base);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+    .sim-right-cover {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .Root__now-playing-bar {
+      grid-area: now-playing-bar;
+      background: #0a0a0a;
+      border-radius: 10px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+    [data-testid="now-playing-widget"] {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .sc-cover-wrap {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+    }
+    .sc-cover-wrap img {
+      width: 54px;
+      height: 54px;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
+    }
+    .sim-np-info { min-width: 0; }
+    [data-testid="context-item-info-title"] {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-base);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    [data-testid="context-item-info-subtitles"] {
+      font-size: 11.5px;
+      color: var(--text-subdued);
+      margin-top: 2px;
+    }
+    .sim-controls-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .sim-ctrl-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .sim-ctrl-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-subdued);
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .sim-ctrl-btn:hover { color: var(--text-base); }
+    [data-testid="control-button-playpause"] {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--essential-bright-accent, #1ed760);
+      color: #051109;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .sim-prog-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 440px;
+      font-size: 11px;
+      color: var(--text-subdued);
+    }
+    .sim-prog-bar {
+      flex: 1;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.16);
+      overflow: hidden;
+    }
+    .sc-sim-progress-fill {
+      width: 42%;
+      height: 100%;
+      border-radius: 99px;
+      background: var(--essential-bright-accent, #1ed760);
+    }
+    .sim-right-ctrls {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      color: var(--text-subdued);
+      font-size: 12px;
+    }
+  </style>
+  <!-- Exact same Spoticore stylesheet injected into real Spotify -->
+  <link rel="stylesheet" href="src/core/spoticore.css">
+</head>
+<body>
+  <div class="Root__top-container">
+    <!-- Top Global Nav Bar -->
+    <header class="Root__globalNav" data-testid="global-nav-bar">
+      <div class="sim-nav-left">
+        <div class="sim-logo">
+          <span class="sim-logo-dot">♫</span>
+          <span>Spotify</span>
+        </div>
+      </div>
+      <div class="sim-nav-left">
+        <button type="button" class="sim-home-btn" data-testid="home-button" aria-label="Ana Sayfa" title="Ana Sayfa">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M13.5 1.515a3 3 0 0 0-3 0L3 5.845a2 2 0 0 0-1 1.732V21a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-6h4v6a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V7.577a2 2 0 0 0-1-1.732l-7.5-4.33z"/></svg>
+        </button>
+        <input class="sim-search" type="text" placeholder="Ne çalmak istiyorsun?">
+      </div>
+      <div class="sim-nav-right sc-nav-anchor">
+        <a href="/download" data-testid="install-app-button" class="sim-pill-btn" style="text-decoration:none;display:inline-flex;align-items:center" onclick="return false;">⬇ Uygulamayı Yükle</a>
+        <button type="button" class="sim-pill-btn" data-testid="whats-new-feed-button" title="Yenilikler">🔔</button>
+        <button type="button" class="sim-pill-btn" data-testid="friend-activity-button" title="Arkadaş Aktivitesi">👥</button>
+      </div>
+    </header>
+
+    <!-- Left Sidebar -->
+    <aside class="Root__nav-bar" id="Desktop_LeftSidebar_Id">
+      <div class="sim-side-title">Kitaplığın</div>
+      <div id="sim-playlist-list"></div>
+    </aside>
+
+    <!-- Main View -->
+    <main class="Root__main-view main-view-container">
+      <section class="sim-hero">
+        <div>
+          <h1>Kişiye Özel Spotify Deneyimi</h1>
+          <p>Üst çubuktaki <strong>✦ Spoticore</strong> butonuna tıkla (veya <strong>Alt+M</strong>) — tüm renkler, cam efektleri, plak modu ve eklentiler anında canlı güncellenir.</p>
+        </div>
+      </section>
+
+      <div>
+        <div class="sim-side-title" style="margin-bottom:12px">Öne Çıkan Albümler (Tıkla & Çal)</div>
+        <div class="sim-grid" id="sim-album-grid"></div>
+      </div>
+
+      <div>
+        <div class="sim-side-title" style="margin-bottom:10px">Çalma Listesi</div>
+        <div class="sim-tracklist" id="sim-tracklist"></div>
+      </div>
+    </main>
+
+    <!-- Right Now Playing Panel -->
+    <aside class="Root__right-sidebar" data-testid="NPV_Panel_OpenDiv">
+      <div class="sim-side-title">Şimdi Çalınıyor</div>
+      <img class="sim-right-cover" id="sim-right-cover" alt="Kapak">
+      <div>
+        <div style="font-size:17px;font-weight:800" id="sim-right-title">Gece Yolculuğu</div>
+        <div style="font-size:13px;color:var(--text-subdued);margin-top:3px" id="sim-right-artist">Synthwave Collective</div>
+      </div>
+      <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,0.05);font-size:12px;color:var(--text-subdued);line-height:1.5">
+        İpucu: Oynatma çubuğundaki albüm kapağına tıklayarak <strong>HD Kapak Büyüteci</strong> açabilir ve kapağın rengini tek tıkla temana uygulayabilirsin.
+      </div>
+    </aside>
+
+    <!-- Bottom Now Playing Bar -->
+    <footer class="Root__now-playing-bar" data-testid="now-playing-bar">
+      <div data-testid="now-playing-widget">
+        <div class="sc-cover-wrap" data-testid="cover-art-link">
+          <img data-testid="cover-art-image" id="sim-np-cover" alt="Kapak">
+        </div>
+        <div class="sim-np-info">
+          <div data-testid="context-item-info-title" id="sim-np-title">Gece Yolculuğu</div>
+          <div data-testid="context-item-info-subtitles" id="sim-np-artist">Synthwave Collective</div>
+        </div>
+      </div>
+
+      <div class="sim-controls-col">
+        <div class="sim-ctrl-row">
+          <button type="button" class="sim-ctrl-btn" data-testid="control-button-skip-back" id="sim-prev" title="Önceki">⏮</button>
+          <button type="button" data-testid="control-button-playpause" id="sim-play" aria-label="Duraklat" data-sc-sim-playing="1">⏸</button>
+          <button type="button" class="sim-ctrl-btn" data-testid="control-button-skip-forward" id="sim-next" title="Sonraki">⏭</button>
+        </div>
+        <div class="sim-prog-wrap" data-testid="playback-progressbar">
+          <span data-testid="playback-position" id="sim-pos">1:34</span>
+          <div class="sim-prog-bar" data-testid="progress-bar-background">
+            <div><div class="sc-sim-progress-fill" id="sim-prog-fill"></div></div>
+          </div>
+          <span data-testid="playback-duration" id="sim-dur">3:48</span>
+        </div>
+      </div>
+
+      <div class="sim-right-ctrls">
+        <span>🔊 %82</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Generate crisp offline Canvas album artworks so Chameleon Color Sync works 100% offline with zero CORS issues
+    function makeArt(c1, c2, c3, symbol) {
+      var c = document.createElement("canvas");
+      c.width = 320; c.height = 320;
+      var ctx = c.getContext("2d");
+      var g = ctx.createLinearGradient(0, 0, 320, 320);
+      g.addColorStop(0, c1);
+      g.addColorStop(0.55, c2);
+      g.addColorStop(1, c3);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 320, 320);
+      ctx.fillStyle = "rgba(255,255,255,0.14)";
+      ctx.beginPath(); ctx.arc(230, 90, 95, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(0,0,0,0.22)";
+      ctx.beginPath(); ctx.arc(100, 240, 110, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.font = "bold 92px Segoe UI, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(symbol, 160, 164);
+      return c.toDataURL("image/png");
+    }
+
+    var TRACKS = [
+      { title: "Gece Yolculuğu", artist: "Synthwave Collective", album: "Neon Ufuk", dur: "3:48", cover: makeArt("#0ea5e9", "#6366f1", "#0f172a", "◈") },
+      { title: "Kızıl Ay Işığı", artist: "Luna Echo", album: "Velvet Nights", dur: "4:12", cover: makeArt("#f43f5e", "#9f1239", "#1c0812", "☾") },
+      { title: "Zümrüt Yağmur", artist: "Forest Lo-Fi", album: "Matcha Beats", dur: "2:56", cover: makeArt("#22c55e", "#0d9488", "#052e16", "❖") },
+      { title: "Altın Saat", artist: "Solar Drift", album: "Amber Horizon", dur: "3:35", cover: makeArt("#f59e0b", "#ec4899", "#2e1065", "☀") },
+      { title: "Kuzey Işıkları", artist: "Arctic Pulse", album: "Aurora Borealis", dur: "4:05", cover: makeArt("#2dd4bf", "#3b82f6", "#0b1120", "✦") }
+    ];
+
+    var PLAYLISTS = [
+      { name: "Beğenilen Şarkılar", sub: "Çalma listesi · 248 parça", bg: "linear-gradient(135deg,#6366f1,#22d3ee)" },
+      { name: "Gece Kodlama", sub: "Kişisel Liste · 64 parça", bg: "linear-gradient(135deg,#0f172a,#22c55e)" },
+      { name: "Odak & Lo-Fi", sub: "Pomodoro · 42 parça", bg: "linear-gradient(135deg,#f59e0b,#ef4444)" },
+      { name: "Synthwave Sürüş", sub: "Gece Modu · 89 parça", bg: "linear-gradient(135deg,#d946ef,#3b82f6)" }
+    ];
+
+    var currentIdx = 0;
+    var isPlaying = true;
+    var progress = 42;
+
+    function renderSim() {
+      var t = TRACKS[currentIdx];
+      document.getElementById("sim-np-cover").src = t.cover;
+      document.getElementById("sim-np-title").textContent = t.title;
+      document.getElementById("sim-np-artist").textContent = t.artist;
+      document.getElementById("sim-right-cover").src = t.cover;
+      document.getElementById("sim-right-title").textContent = t.title;
+      document.getElementById("sim-right-artist").textContent = t.artist;
+      document.getElementById("sim-dur").textContent = t.dur;
+
+      var playBtn = document.getElementById("sim-play");
+      playBtn.textContent = isPlaying ? "⏸" : "▶";
+      playBtn.setAttribute("aria-label", isPlaying ? "Duraklat" : "Çal");
+      playBtn.setAttribute("data-sc-sim-playing", isPlaying ? "1" : "0");
+
+      document.getElementById("sim-playlist-list").innerHTML = PLAYLISTS.map(function (pl) {
+        return '<div class="sim-pl-item"><div class="sim-pl-thumb" style="background:' + pl.bg + '"></div><div><div class="sim-pl-name">' + pl.name + '</div><div class="sim-pl-sub">' + pl.sub + '</div></div></div>';
+      }).join("");
+
+      document.getElementById("sim-album-grid").innerHTML = TRACKS.map(function (tr, i) {
+        return '<div class="sc-sim-card" data-testid="card" data-track-idx="' + i + '"><img src="' + tr.cover + '" alt=""><div class="sc-sim-card-title">' + tr.title + '</div><div class="sc-sim-card-sub">' + tr.artist + '</div></div>';
+      }).join("");
+
+      document.getElementById("sim-tracklist").innerHTML = TRACKS.map(function (tr, i) {
+        return '<div data-testid="tracklist-row" class="' + (i === currentIdx ? "active" : "") + '" data-track-idx="' + i + '"><span style="color:var(--text-subdued)">' + (i + 1) + '</span><img src="' + tr.cover + '" alt=""><div><div class="sim-tr-title">' + tr.title + '</div><div class="sim-tr-artist">' + tr.artist + '</div></div><span style="font-size:12px;color:var(--text-subdued)">' + tr.album + '</span><span style="font-size:12px;color:var(--text-subdued);text-align:right">' + tr.dur + '</span></div>';
+      }).join("");
+
+      document.querySelectorAll("[data-track-idx]").forEach(function (el) {
+        el.onclick = function () {
+          currentIdx = parseInt(el.getAttribute("data-track-idx"), 10);
+          isPlaying = true;
+          progress = 12;
+          renderSim();
+        };
+      });
+    }
+
+    document.getElementById("sim-play").onclick = function () { isPlaying = !isPlaying; renderSim(); };
+    document.getElementById("sim-prev").onclick = function () { currentIdx = (currentIdx - 1 + TRACKS.length) % TRACKS.length; isPlaying = true; renderSim(); };
+    document.getElementById("sim-next").onclick = function () { currentIdx = (currentIdx + 1) % TRACKS.length; isPlaying = true; renderSim(); };
+
+    setInterval(function () {
+      if (!isPlaying) return;
+      progress = (progress + 0.4) % 100;
+      document.getElementById("sim-prog-fill").style.width = progress.toFixed(1) + "%";
+    }, 500);
+
+    renderSim();
+  </script>
+
+  <!-- Exact same Spoticore community catalog, core & sample local plugin injected into real Spotify -->
+  <script src="community/registry.js"></script>
+  <script src="src/core/spoticore.js"></script>
+  <script src="plugins/ornek-selamlama.js"></script>
+</body>
+</html>
